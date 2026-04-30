@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Schedules\Tables;
 
+use App\Models\Schedule;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -16,16 +18,38 @@ class SchedulesTable
         return $table
             ->columns([
                 TextColumn::make('user.name')
+                    ->label('User')
                     ->searchable(),
+
+                IconColumn::make('is_wfa')
+                    ->label('WFA')
+                    ->boolean(),
+
                 TextColumn::make('shift.name')
+                    ->label('Shift')
+                    ->description(function (Schedule $schedule) {
+                        if (! $schedule->shift) {
+                            return '';
+                        }
+
+                        return date('H:i', strtotime($schedule->shift->start_time))
+                            . ' - ' .
+                            date('H:i', strtotime($schedule->shift->end_time));
+                    })
                     ->searchable(),
+
                 TextColumn::make('office.name')
+                    ->label('Office')
                     ->searchable(),
+
                 TextColumn::make('created_at')
+                    ->label('Created At')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
+                    ->label('Updated At')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
