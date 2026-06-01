@@ -7,8 +7,10 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Container\CircularDependencyException;
 
 class UsersTable
 {
@@ -16,6 +18,7 @@ class UsersTable
     {
         return $table
             ->columns([
+                ImageColumn::make('avatar')->disk('public')->circular(),
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('email')

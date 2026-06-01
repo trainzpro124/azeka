@@ -3,9 +3,10 @@
 namespace App\Filament\Resources\Schedules\Pages;
 
 use App\Filament\Resources\Schedules\ScheduleResource;
+use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,7 +21,7 @@ class ListSchedules extends ListRecords
         ];
     }
 
-    protected function getTableQuery(): EloquentBuilder|Relation|null
+    protected function getTableQuery(): Builder|Relation|null
     {
         $query = parent::getTableQuery();
 
